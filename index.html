@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西四北三条社区 - 北京胡同文化</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hutong-red': '#8B1A1A',
+                        'hutong-dark-red': '#5C1515',
+                        'hutong-gray': '#6B6B6B',
+                        'hutong-light-gray': '#E8E4E0',
+                        'hutong-brick': '#9C8B7A',
+                        'hutong-cream': '#F5F0E8'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30L30 0z' fill='none' stroke='%238B1A1A' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .window-pattern {
+            background: linear-gradient(135deg, transparent 40%, rgba(139, 26, 26, 0.1) 40%, rgba(139, 26, 26, 0.1) 60%, transparent 60%);
+        }
+        
+        .brick-texture {
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 20px,
+                rgba(107, 107, 107, 0.05) 20px,
+                rgba(107, 107, 107, 0.05) 21px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 40px,
+                rgba(107, 107, 107, 0.05) 40px,
+                rgba(107, 107, 107, 0.05) 41px
+            );
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8B1A1A;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .card-hover {
+            transition: all 0.4s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 26, 26, 0.15);
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        p.text-hutong-gray.leading-relaxed {
+            text-align: justify;
+            text-justify: inter-character;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .animate-marquee {
+            animation: marquee 20s linear infinite;
+        }
+        
+        .marquee-paused {
+            animation-play-state: paused !important;
+        }
+    </style>
+</head>
+<body class="bg-hutong-cream text-hutong-gray">
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-hutong-red">西四北三条社区</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-hutong-red font-semibold">社区介绍</a>
+                    <a href="hutong-culture.html" class="nav-link text-hutong-gray hover:text-hutong-red">胡同文化</a>
+                    <a href="immersive-tour.html" class="nav-link text-hutong-gray hover:text-hutong-red">沉浸式游览</a>
+                    <a href="community-stories.html" class="nav-link text-hutong-gray hover:text-hutong-red">社区故事</a>
+                    <a href="interactive-games.html" class="nav-link text-hutong-gray hover:text-hutong-red">互动游戏</a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-hutong-light-gray">
+                    <svg class="w-6 h-6 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-3">
+                <a href="index.html" class="block text-hutong-red font-semibold py-2">社区介绍</a>
+                <a href="hutong-culture.html" class="block text-hutong-gray hover:text-hutong-red py-2">胡同文化</a>
+                <a href="immersive-tour.html" class="block text-hutong-gray hover:text-hutong-red py-2">沉浸式游览</a>
+                <a href="community-stories.html" class="block text-hutong-gray hover:text-hutong-red py-2">社区故事</a>
+                <a href="interactive-games.html" class="block text-hutong-gray hover:text-hutong-red py-2">互动游戏</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center justify-center pattern-bg brick-texture pt-16">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-hutong-cream/50 to-hutong-cream"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <div class="fade-in">
+                <div class="inline-block mb-6">
+                    <div class="w-20 h-20 mx-auto bg-hutong-red rounded-full flex items-center justify-center shadow-lg float">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-hutong-red mb-6 tracking-wide">
+                    西四北三条
+                </h1>
+                
+                <div class="flex items-center justify-center mb-6">
+                    <div class="w-16 h-0.5 bg-hutong-red"></div>
+                    <span class="mx-4 text-hutong-brick text-lg">传承百年 · 胡同记忆</span>
+                    <div class="w-16 h-0.5 bg-hutong-red"></div>
+                </div>
+                
+                <p class="text-lg sm:text-xl text-hutong-gray mb-8 leading-relaxed max-w-2xl mx-auto">
+                    漫步在北京最古老的胡同之一，感受四合院的宁静与历史的厚重
+                </p>
+                
+                <a href="#intro" class="inline-flex items-center px-8 py-3 bg-hutong-red text-white rounded-full hover:bg-hutong-dark-red transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <span>探索社区</span>
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+            <svg class="w-6 h-6 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <section id="intro" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-hutong-red mb-4">社区介绍</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-hutong-dark-red">西四北三条社区</h3>
+                    <p class="text-hutong-gray leading-relaxed text-indent-8">
+                        西四北三条社区地处西城区新街口街道东南部，北起西四北五条胡同，南至西四北三条胡同，东邻西四北大街，西至赵登禹路，辖区总面积0.14平方公里。共有226个平房院落，社区户籍人口1737户，常住人口2538人。
+                    </p>
+                    <p class="text-hutong-gray leading-relaxed text-indent-8">
+                        西四北三条社区历史悠久，辖区内共有三条、四条、五条三条胡同，于元大都时就已形成。辖区内有程砚秋故居等市级文保单位3处，区级文保单位多处，并拥有多处极具历史文化价值的四合院，使胡同成为一个带状的博览馆，传承着老北京深厚悠远的历史文化脉络。辖区内有海外文摘、北京教育督导评估院、北京师范大学京师附小等单位，文化与教育资源丰富。
+                    </p>
+                </div>
+                
+                <div class="slide-up">
+                    <div id="introZoomContainer" class="relative overflow-hidden cursor-zoom-in" style="height: 256px;">
+                        <img id="introZoomImage" src="素材/index社区介绍-xisibei0.jpg" alt="西四北三条社区" class="relative w-full h-full object-contain transition-transform duration-200" style="transform-origin: center center;">
+                    </div>
+                    <p class="text-center text-sm text-hutong-gray mt-2">滚轮放大/缩小，双击重置</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-24 bg-hutong-light-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-hutong-red mb-4">西四北三条</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto mb-6"></div>
+                <p class="text-hutong-gray text-lg leading-relaxed max-w-3xl mx-auto">
+                    西四北三条全长527米，宽5米，并与小绒线胡同相交。明代属鸣玉坊称箔子胡同（箔子是用苇子秆或秫秸编成的帘子，又叫苇箔，是一种建筑材料，涂上金属粉末或裱上金属薄片的纸也称为箔，用以作纸钱。当时，这条胡同里因有这类作坊和商铺而得名），清代时又按谐音改称雹子胡同、报子胡同，1965年定现名。现存多处历史建筑：3号为明代圣祚隆长寺旧址；11号为原马福祥宅四合院，现为北京市西城区西四北幼儿园；39号为程砚秋故居。
+                </p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer" onclick="window.open('temple-gallery.html', '_blank')">
+                    <div class="h-48 overflow-hidden">
+                        <img src="素材/index特色景点-隆长寺.jpg" alt="隆长寺" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-2">圣祚隆长寺</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed text-justify">
+                            位于西四北三条胡同3号，始建于明万历四十五年（1617年），原为汉经厂外厂，清乾隆二十一年（1756年）重修，现为西城区文物保护单位。当地人称为"大庙"，寺内曾供奉五方佛，现存于法源寺。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer">
+                    <div class="h-48 overflow-hidden">
+                        <a href="素材/index社区介绍-西四北幼儿园.jpg" target="_blank"><img src="素材/index社区介绍-西四北幼儿园.jpg" alt="西四北幼儿园" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"></a>
+                    </div>
+                    <div class="p-6 cursor-pointer" onclick="window.open('xisi-bei-kindergarten.html', '_blank')">
+                        <h3 class="text-xl font-bold text-hutong-red mb-2">西四北幼儿园（马福祥旧居）</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed text-justify">
+                            坐落于11号四合院，其前身为著名教育家张雪门先生于1929年创办的艺文幼稚园，1996年正式更名为西四北幼儿园。11号四合院建于民国时期，当时为国民政府委员、蒙藏委员会委员长马福祥住宅。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer" onclick="window.open('chengyanqiu-residence.html', '_blank')">
+                    <div class="h-48 overflow-hidden">
+                        <img src="素材/index特色景点-程砚秋故居.jpg" alt="程砚秋故居" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-2">程砚秋故居</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed text-justify">
+                            著名京剧表演艺术家程砚秋先生的故居，程派艺术的发源地，见证了中国戏曲文化的传承与发展。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-24 bg-hutong-light-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-hutong-red mb-4">西四北四条</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto mb-6"></div>
+                <p class="text-hutong-gray text-lg leading-relaxed max-w-3xl mx-auto">
+                    西四北四条全长503米，均宽4米。明朝时这条胡同里曾有熟制皮革的作坊，因而称熟皮胡同。因在加工皮革时散发臭气，清代又称为臭皮胡同。民国初，按谐音雅化为受璧胡同。1965年北京道路整顿时按方位定现名。西四北四条47号是一所有着百余年历史的著名小学——京师附小（全称"北京师范大学京师附小"）。
+                </p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-2 gap-8 items-start">
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg flex flex-col h-full">
+                    <div class="h-48 overflow-hidden shrink-0">
+                        <a href="素材/index特色景点-京师附小.jpg" target="_blank"><img src="素材/index特色景点-京师附小.jpg" alt="京师附小" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"></a>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-2">京师附小</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed">
+                            始建于1883年，其前身是前清义塾。光绪九年（1883年）学校由"前清义塾"改为"正红旗官学"，是当时的八旗学校之一。之后历经多次更名，2015年11月，正式更名为北京师范大学京师附小。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg flex flex-col h-full">
+                    <h3 class="text-xl font-bold text-hutong-red p-4 text-center shrink-0 border-b border-gray-100">京师附小校友</h3>
+                    <div class="flex-1 flex items-center relative px-2">
+                        <button id="marqueeLeftBtn" class="absolute left-0 z-10 bg-white/80 hover:bg-white rounded-full p-2 shadow-md transition-colors" onclick="scrollMarquee(-1)">
+                            <svg class="w-5 h-5 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <div id="marqueeWrapper" class="flex-1 flex items-center px-10 overflow-hidden" onmouseover="stopMarquee()" onmouseout="startMarquee()">
+                            <div id="marqueeContainer" class="flex animate-marquee whitespace-nowrap gap-4 cursor-grab active:cursor-grabbing">
+                                <img src="素材/京师附小-8杨联康.png" alt="杨联康" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=杨联康&title=杨联康&desc=我国历史上第一个徒步考察黄河、长江全程的科学家&img=京师附小-8杨联康.png', '_blank')">
+                                <img src="素材/京师附小-6王蒙.jpeg" alt="王蒙" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=王蒙&title=王蒙&desc=原文化部部长、著名作家&img=京师附小-6王蒙.jpeg', '_blank')">
+                                <img src="素材/京师附小-4蓝天野.jpg" alt="蓝天野" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=蓝天野&title=蓝天野&desc=著名表演艺术家&img=京师附小-4蓝天野.jpg', '_blank')">
+                                <img src="素材/京师附小-2吕中.webp" alt="吕中" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=吕中&title=吕中&desc=著名演员&img=京师附小-2吕中.webp', '_blank')">
+                                <img src="素材/京师附小-7董浩.webp" alt="董浩" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=董浩&title=董浩&desc=中央电视台著名主持人&img=京师附小-7董浩.webp', '_blank')">
+                                <img src="素材/京师附小-5林毓生.jpg" alt="林毓生" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=林毓生&title=林毓生&desc=国际著名近代史学家&img=京师附小-5林毓生.jpg', '_blank')">
+                                <img src="素材/京师附小-3朱琳.jpeg" alt="朱琳" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=朱琳&title=朱琳&desc=著名演员&img=京师附小-3朱琳.jpeg', '_blank')">
+                                <img src="素材/京师附小-1陈凯歌.jpeg" alt="陈凯歌" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=陈凯歌&title=陈凯歌&desc=著名导演陈凯歌&img=京师附小-1陈凯歌.jpeg', '_blank')">
+                                <img src="素材/京师附小-8杨联康.png" alt="杨联康" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=杨联康&title=杨联康&desc=我国历史上第一个徒步考察黄河、长江全程的科学家&img=京师附小-8杨联康.png', '_blank')">
+                                <img src="素材/京师附小-6王蒙.jpeg" alt="王蒙" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=王蒙&title=王蒙&desc=原文化部部长、著名作家&img=京师附小-6王蒙.jpeg', '_blank')">
+                                <img src="素材/京师附小-4蓝天野.jpg" alt="蓝天野" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=蓝天野&title=蓝天野&desc=著名表演艺术家&img=京师附小-4蓝天野.jpg', '_blank')">
+                                <img src="素材/京师附小-2吕中.webp" alt="吕中" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=吕中&title=吕中&desc=著名演员&img=京师附小-2吕中.webp', '_blank')">
+                                <img src="素材/京师附小-7董浩.webp" alt="董浩" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=董浩&title=董浩&desc=中央电视台著名主持人&img=京师附小-7董浩.webp', '_blank')">
+                                <img src="素材/京师附小-5林毓生.jpg" alt="林毓生" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=林毓生&title=林毓生&desc=国际著名近代史学家&img=京师附小-5林毓生.jpg', '_blank')">
+                                <img src="素材/京师附小-3朱琳.jpeg" alt="朱琳" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=朱琳&title=朱琳&desc=著名演员&img=京师附小-3朱琳.jpeg', '_blank')">
+                                <img src="素材/京师附小-1陈凯歌.jpeg" alt="陈凯歌" class="h-28 w-auto object-contain rounded cursor-pointer shrink-0" onclick="window.open('alumni-detail.html?name=陈凯歌&title=陈凯歌&desc=著名导演陈凯歌&img=京师附小-1陈凯歌.jpeg', '_blank')">
+                            </div>
+                        </div>
+                        <button id="marqueeRightBtn" class="absolute right-0 z-10 bg-white/80 hover:bg-white rounded-full p-2 shadow-md transition-colors" onclick="scrollMarquee(1)">
+                            <svg class="w-5 h-5 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-24 bg-hutong-light-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-hutong-red mb-4">西四北五条</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto mb-6"></div>
+                <p class="text-hutong-gray text-lg leading-relaxed max-w-3xl mx-auto">
+                    胡同全长498米，均宽5米。西四北五条在明代称石老娘胡同。旧时称接生婆为老娘，这条胡同因居住过石姓接生婆而得名。1965年更现名。西四北五条13号为近代藏书家、教育家傅增湘旧居。
+                </p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 overflow-hidden bg-hutong-brick/20 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-hutong-red/60" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-2">传统手工艺坊</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed text-justify">
+                            胡同内聚集了多家传统手工艺作坊，展示着剪纸、泥塑、风筝等非物质文化遗产的独特魅力。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 overflow-hidden bg-hutong-brick/20 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-hutong-red/60" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-2">胡同博物馆</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed text-justify">
+                            展示胡同历史变迁的小型博物馆，收藏了大量老物件和珍贵照片，让游客了解胡同的前世今生。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 overflow-hidden bg-hutong-brick/20 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-hutong-red/60" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-2">古树名木</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed">
+                            胡同内有多棵百年以上的古树，见证了历史的变迁，成为胡同独特的风景线。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-24 bg-hutong-red text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">探索更多</h2>
+                <p class="text-white/80 max-w-2xl mx-auto">
+                    深入了解西四北三条的文化底蕴，体验胡同的独特魅力
+                </p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="hutong-culture.html" class="group bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">胡同文化</h3>
+                    <p class="text-white/70 text-sm">了解胡同的历史渊源与文化内涵</p>
+                </a>
+                
+                <a href="immersive-tour.html" class="group bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">沉浸式游览</h3>
+                    <p class="text-white/70 text-sm">身临其境体验胡同风光</p>
+                </a>
+                
+                <a href="community-stories.html" class="group bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">社区故事</h3>
+                    <p class="text-white/70 text-sm">聆听胡同里的人间烟火</p>
+                </a>
+                
+                <a href="interactive-games.html" class="group bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">互动游戏</h3>
+                    <p class="text-white/70 text-sm">趣味互动，寓教于乐</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-hutong-dark-red text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <span class="text-xl font-bold">西四北三条社区</span>
+                    </div>
+                    <p class="text-white/70 text-sm leading-relaxed">
+                        传承胡同文化，守护历史记忆，共建美好社区。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2 text-white/70 text-sm">
+                        <li><a href="index.html" class="hover:text-white transition-colors">社区介绍</a></li>
+                        <li><a href="hutong-culture.html" class="hover:text-white transition-colors">胡同文化</a></li>
+                        <li><a href="immersive-tour.html" class="hover:text-white transition-colors">沉浸式游览</a></li>
+                        <li><a href="community-stories.html" class="hover:text-white transition-colors">社区故事</a></li>
+                        <li><a href="interactive-games.html" class="hover:text-white transition-colors">互动游戏</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-2 text-white/70 text-sm">
+                        <li>地址：北京市西城区西四北三条</li>
+                        <li>邮编：100034</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/50 text-sm">
+                <p>&copy; 2026 西四北三条社区. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.card-hover').forEach(card => {
+            observer.observe(card);
+        });
+
+        function initWheelZoom(containerId, imageId) {
+            const container = document.getElementById(containerId);
+            const image = document.getElementById(imageId);
+            if (!container || !image) return;
+            
+            let scale = 1;
+            
+            container.addEventListener('wheel', function(e) {
+                e.preventDefault();
+                
+                if (e.deltaY < 0) {
+                    scale = Math.min(scale + 0.1, 3);
+                } else {
+                    scale = Math.max(scale - 0.1, 1);
+                }
+                
+                image.style.transform = `scale(${scale})`;
+            });
+            
+            container.addEventListener('dblclick', function() {
+                scale = 1;
+                image.style.transform = `scale(${scale})`;
+            });
+        }
+        
+        initWheelZoom('introZoomContainer', 'introZoomImage');
+    </script>
+    
+    <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center cursor-pointer" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="大图" class="max-w-[90vw] max-h-[90vh] object-contain">
+    </div>
+    
+    <script>
+        var marqueeTimer;
+        var isDragging = false;
+        var startX = 0;
+        var scrollLeft = 0;
+        var containerLeft = 0;
+        var marqueeOffset = 0;
+        
+        function stopMarquee() {
+            var container = document.getElementById('marqueeContainer');
+            if (container) {
+                container.classList.add('marquee-paused');
+            }
+        }
+
+        function startMarquee() {
+            var container = document.getElementById('marqueeContainer');
+            if (container && !isDragging) {
+                container.classList.remove('marquee-paused');
+            }
+        }
+        
+        function openLightbox(src) {
+            var lightbox = document.getElementById('lightbox');
+            var lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            stopMarquee();
+        }
+        
+        function closeLightbox() {
+            var lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('flex');
+            lightbox.classList.add('hidden');
+            startMarquee();
+        }
+        
+        function scrollMarquee(direction) {
+            marqueeOffset = marqueeOffset - (220 * direction);
+            var container = document.getElementById('marqueeContainer');
+            if (container) {
+                container.classList.add('marquee-paused');
+                container.style.transform = 'translateX(' + marqueeOffset + 'px)';
+            }
+        }
+        
+        function initDrag() {
+            var container = document.getElementById('marqueeContainer');
+            var wrapper = document.getElementById('marqueeWrapper');
+
+            if (!container || !wrapper) return;
+
+            wrapper.addEventListener('mousedown', function(e) {
+                if (e.target.tagName === 'IMG') return;
+                isDragging = true;
+                stopMarquee();
+                startX = e.pageX;
+                containerLeft = marqueeOffset;
+                container.style.animation = 'none';
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+                var deltaX = e.pageX - startX;
+                marqueeOffset = containerLeft + deltaX;
+                container.style.transform = 'translateX(' + marqueeOffset + 'px)';
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (isDragging) {
+                    isDragging = false;
+                    containerLeft = marqueeOffset;
+                    setTimeout(function() {
+                        container.style.animation = '';
+                        startMarquee();
+                    }, 100);
+                }
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', initDrag);
+    </script>
+</body>
+</html>

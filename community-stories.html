@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社区故事 - 西四北三条社区</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hutong-red': '#8B1A1A',
+                        'hutong-dark-red': '#5C1515',
+                        'hutong-gray': '#6B6B6B',
+                        'hutong-light-gray': '#E8E4E0',
+                        'hutong-brick': '#9C8B7A',
+                        'hutong-cream': '#F5F0E8'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30L30 0z' fill='none' stroke='%238B1A1A' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8B1A1A;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .story-card {
+            transition: all 0.4s ease;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 26, 26, 0.15);
+        }
+        
+        .quote-mark {
+            font-size: 4rem;
+            line-height: 1;
+            color: rgba(139, 26, 26, 0.2);
+        }
+        
+        .person-card {
+            transition: all 0.4s ease;
+        }
+        
+        .person-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .timeline-dot {
+            position: relative;
+        }
+        
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, #8B1A1A, transparent);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-dot:last-child::before {
+            display: none;
+        }
+        
+        p.text-hutong-gray.leading-relaxed {
+            text-align: justify;
+            text-justify: inter-character;
+        }
+    </style>
+</head>
+<body class="bg-hutong-cream text-hutong-gray">
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-hutong-red">西四北三条社区</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-hutong-gray hover:text-hutong-red">社区介绍</a>
+                    <a href="hutong-culture.html" class="nav-link text-hutong-gray hover:text-hutong-red">胡同文化</a>
+                    <a href="immersive-tour.html" class="nav-link text-hutong-gray hover:text-hutong-red">沉浸式游览</a>
+                    <a href="community-stories.html" class="nav-link text-hutong-red font-semibold">社区故事</a>
+                    <a href="interactive-games.html" class="nav-link text-hutong-gray hover:text-hutong-red">互动游戏</a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-hutong-light-gray">
+                    <svg class="w-6 h-6 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-3">
+                <a href="index.html" class="block text-hutong-gray hover:text-hutong-red py-2">社区介绍</a>
+                <a href="hutong-culture.html" class="block text-hutong-gray hover:text-hutong-red py-2">胡同文化</a>
+                <a href="immersive-tour.html" class="block text-hutong-gray hover:text-hutong-red py-2">沉浸式游览</a>
+                <a href="community-stories.html" class="block text-hutong-red font-semibold py-2">社区故事</a>
+                <a href="interactive-games.html" class="block text-hutong-gray hover:text-hutong-red py-2">互动游戏</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-24 pb-16 pattern-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center fade-in">
+                <h1 class="text-4xl sm:text-5xl font-bold text-hutong-red mb-4">社区故事</h1>
+                <div class="w-24 h-1 bg-hutong-red mx-auto mb-6"></div>
+                <p class="text-lg text-hutong-gray max-w-2xl mx-auto">
+                    每一条胡同都有故事，每一座院落都有记忆
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-hutong-red mb-4">名人轶事</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="story-card bg-hutong-light-gray rounded-xl overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-1/3">
+                            <img src="素材/cheng.jpg" alt="程砚秋" class="w-full h-48 md:h-full object-cover">
+                        </div>
+                        <div class="p-6 md:w-2/3">
+                            <div class="quote-mark mb-2">&#x201C;</div>
+                            <h3 class="text-xl font-bold text-hutong-red mb-3">程砚秋与程派艺术</h3>
+                            <p class="text-hutong-gray text-sm leading-relaxed mb-4">
+                                程砚秋先生是京剧"四大名旦"之一，创立了独树一帜的程派艺术。他在西四北三条的故居，见证了程派艺术的诞生与发展。程先生一生追求艺术的完美，其代表作《锁麟囊》《荒山泪》等至今仍是京剧舞台上的经典剧目。
+                            </p>
+                            <div class="flex items-center text-hutong-brick text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                <span>京剧大师 · 程派创始人</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="story-card bg-hutong-light-gray rounded-xl overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-1/3">
+                            <img src="素材/胡同里相关一些照片/微信图片_20240814152204.jpg" alt="胡同名人" class="w-full h-48 md:h-full object-cover">
+                        </div>
+                        <div class="p-6 md:w-2/3">
+                            <div class="quote-mark mb-2">"</div>
+                            <h3 class="text-xl font-bold text-hutong-red mb-3">蓝天野与胡同情缘</h3>
+                            <p class="text-hutong-gray text-sm leading-relaxed mb-4">
+                                著名表演艺术家蓝天野先生与西四北地区有着深厚的渊源。他曾在回忆中提到，胡同里的生活经历为他塑造众多经典角色提供了丰富的素材。胡同的宁静与温情，滋养了一代又一代艺术家的心灵。
+                            </p>
+                            <div class="flex items-center text-hutong-brick text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                <span>表演艺术家 · 人艺前辈</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-hutong-light-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-hutong-red mb-4">胡同记忆</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto mb-4"></div>
+                <p class="text-hutong-gray">老居民讲述的胡同故事</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="story-card bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-hutong-red/10 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-hutong-red">张大爷</h4>
+                            <p class="text-sm text-hutong-gray">80岁 · 世居胡同</p>
+                        </div>
+                    </div>
+                    <p class="text-hutong-gray text-sm leading-relaxed italic">
+                        "我从小就在这条胡同长大，那时候胡同里可热闹了。夏天晚上，大家都在门口乘凉，孩子们在胡同里跑来跑去。现在虽然变化了不少，但那种邻里之间的感情还在。"
+                    </p>
+                </div>
+                
+                <div class="story-card bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-hutong-red/10 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-hutong-red">李阿姨</h4>
+                            <p class="text-sm text-hutong-gray">65岁 · 退休教师</p>
+                        </div>
+                    </div>
+                    <p class="text-hutong-gray text-sm leading-relaxed italic">
+                        "我们院里原来有棵老槐树，夏天开花的时候，满院子都是香味。孩子们在树下写作业，老人们在树下下棋。那棵树见证了我们院几代人的成长。"
+                    </p>
+                </div>
+                
+                <div class="story-card bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-hutong-red/10 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-hutong-red">王叔叔</h4>
+                            <p class="text-sm text-hutong-gray">55岁 · 社区工作者</p>
+                        </div>
+                    </div>
+                    <p class="text-hutong-gray text-sm leading-relaxed italic">
+                        "小时候胡同里经常能听到各种叫卖声，磨剪子的、卖糖葫芦的、收废品的。现在这些声音少了，但每次听到，还是会想起小时候的日子。"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-hutong-light-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-hutong-red mb-4">社区生活</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto mb-4"></div>
+                <p class="text-hutong-gray">胡同里的日常点滴</p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="story-card bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 overflow-hidden">
+                        <img src="素材/胡同里相关一些照片/微信图片_20240814153902.jpg" alt="胡同生活" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-hutong-red mb-2">晨起时光</h3>
+                        <p class="text-hutong-gray text-sm">清晨的胡同，鸟语花香，老人们在门口晨练</p>
+                    </div>
+                </div>
+                
+                <div class="story-card bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 overflow-hidden">
+                        <img src="素材/胡同里相关一些照片/微信图片_20240814154119.jpg" alt="胡同生活" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-hutong-red mb-2">邻里闲谈</h3>
+                        <p class="text-hutong-gray text-sm">街坊邻居聚在一起，聊家常、话古今</p>
+                    </div>
+                </div>
+                
+                <div class="story-card bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 overflow-hidden">
+                        <img src="素材/胡同里相关一些照片/微信图片_20240905131757.jpg" alt="胡同生活" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-hutong-red mb-2">传统手艺</h3>
+                        <p class="text-hutong-gray text-sm">胡同里还保留着许多传统手艺和技艺</p>
+                    </div>
+                </div>
+                
+                <div class="story-card bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 overflow-hidden">
+                        <img src="素材/胡同里相关一些照片/微信图片_20240905133124.jpg" alt="胡同生活" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-hutong-red mb-2">文化传承</h3>
+                        <p class="text-hutong-gray text-sm">传统文化在胡同里代代相传</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-hutong-red text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-4">分享您的胡同故事</h2>
+            <p class="text-white/80 max-w-2xl mx-auto mb-8">
+                每个人心中都有一条胡同，欢迎您分享与西四北三条的故事和记忆
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="interactive-games.html" class="px-8 py-3 bg-white text-hutong-red rounded-full hover:bg-hutong-light-gray transition-colors font-semibold">
+                    互动游戏
+                </a>
+                <a href="index.html" class="px-8 py-3 border-2 border-white text-white rounded-full hover:bg-white hover:text-hutong-red transition-colors font-semibold">
+                    返回首页
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-hutong-dark-red text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <span class="text-xl font-bold">西四北三条社区</span>
+                    </div>
+                    <p class="text-white/70 text-sm leading-relaxed">
+                        传承胡同文化，守护历史记忆，共建美好社区。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2 text-white/70 text-sm">
+                        <li><a href="index.html" class="hover:text-white transition-colors">社区介绍</a></li>
+                        <li><a href="hutong-culture.html" class="hover:text-white transition-colors">胡同文化</a></li>
+                        <li><a href="immersive-tour.html" class="hover:text-white transition-colors">沉浸式游览</a></li>
+                        <li><a href="community-stories.html" class="hover:text-white transition-colors">社区故事</a></li>
+                        <li><a href="interactive-games.html" class="hover:text-white transition-colors">互动游戏</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-2 text-white/70 text-sm">
+                        <li>地址：北京市西城区西四北三条</li>
+                        <li>邮编：100034</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/50 text-sm">
+                <p>&copy; 2026 西四北三条社区. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.story-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>京师附小校友</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hutong-red': '#B8860B',
+                        'hutong-cream': '#FDF5E6',
+                        'hutong-gray': '#4A4A4A',
+                        'hutong-light-gray': '#F5F5F5'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FDF5E6; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-8">
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden max-w-2xl w-full">
+        <div class="p-6">
+            <div id="imageContainer" class="flex flex-col items-center">
+                <img id="alumniImage" src="" alt="" class="max-h-[70vh] w-auto object-contain rounded-lg">
+                <h2 id="alumniName" class="text-2xl font-bold text-hutong-red mt-6 text-center"></h2>
+                <p id="alumniDesc" class="text-hutong-gray text-lg mt-2 text-center"></p>
+            </div>
+        </div>
+        <div class="bg-hutong-light-gray px-6 py-4 text-center">
+            <a href="index.html" class="text-hutong-red hover:underline">← 返回社区介绍</a>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name') || '';
+        const title = params.get('title') || '';
+        const desc = params.get('desc') || '';
+        const img = params.get('img') || '';
+
+        document.getElementById('alumniName').textContent = title;
+        document.getElementById('alumniDesc').textContent = desc;
+        document.getElementById('alumniImage').src = '素材/' + img;
+        document.getElementById('alumniImage').alt = name;
+        document.title = '京师附小校友 - ' + title;
+    </script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>胡同文化 - 西四北三条社区</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hutong-red': '#8B1A1A',
+                        'hutong-dark-red': '#5C1515',
+                        'hutong-gray': '#6B6B6B',
+                        'hutong-light-gray': '#E8E4E0',
+                        'hutong-brick': '#9C8B7A',
+                        'hutong-cream': '#F5F0E8'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30L30 0z' fill='none' stroke='%238B1A1A' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8B1A1A;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            background: #8B1A1A;
+            border-radius: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 24px;
+            width: 2px;
+            height: calc(100% - 16px);
+            background: #8B1A1A;
+            opacity: 0.3;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .card-hover {
+            transition: all 0.4s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 26, 26, 0.15);
+        }
+        
+        .ink-wash {
+            background: linear-gradient(135deg, 
+                rgba(139, 26, 26, 0.05) 0%, 
+                rgba(107, 107, 107, 0.05) 50%, 
+                rgba(139, 26, 26, 0.05) 100%);
+        }
+        
+        p.text-hutong-gray.leading-relaxed {
+            text-align: justify;
+            text-justify: inter-character;
+        }
+    </style>
+</head>
+<body class="bg-hutong-cream text-hutong-gray">
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-hutong-red">西四北三条社区</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-hutong-gray hover:text-hutong-red">社区介绍</a>
+                    <a href="hutong-culture.html" class="nav-link text-hutong-red font-semibold">胡同文化</a>
+                    <a href="immersive-tour.html" class="nav-link text-hutong-gray hover:text-hutong-red">沉浸式游览</a>
+                    <a href="community-stories.html" class="nav-link text-hutong-gray hover:text-hutong-red">社区故事</a>
+                    <a href="interactive-games.html" class="nav-link text-hutong-gray hover:text-hutong-red">互动游戏</a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-hutong-light-gray">
+                    <svg class="w-6 h-6 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-3">
+                <a href="index.html" class="block text-hutong-gray hover:text-hutong-red py-2">社区介绍</a>
+                <a href="hutong-culture.html" class="block text-hutong-red font-semibold py-2">胡同文化</a>
+                <a href="immersive-tour.html" class="block text-hutong-gray hover:text-hutong-red py-2">沉浸式游览</a>
+                <a href="community-stories.html" class="block text-hutong-gray hover:text-hutong-red py-2">社区故事</a>
+                <a href="interactive-games.html" class="block text-hutong-gray hover:text-hutong-red py-2">互动游戏</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-24 pb-16 pattern-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center fade-in">
+                <h1 class="text-4xl sm:text-5xl font-bold text-hutong-red mb-4">胡同文化</h1>
+                <div class="w-24 h-1 bg-hutong-red mx-auto mb-6"></div>
+                <p class="text-lg text-hutong-gray max-w-2xl mx-auto">
+                    胡同是北京的血脉，承载着数百年的历史记忆与人文情怀
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="slide-up">
+                    <h2 class="text-3xl font-bold text-hutong-red mb-6">胡同的起源</h2>
+                    <p class="text-hutong-gray leading-relaxed mb-4">
+                        "胡同"一词源于蒙古语"水井"的意思，最早出现在元代。当时蒙古人建都北京，按照"因井而成巷"的规划理念，形成了以水井为中心的居住格局。
+                    </p>
+                    <p class="text-hutong-gray leading-relaxed mb-4">
+                        西四北三条所在的西四北地区，是北京城内保存最为完好的胡同街区之一。这里的胡同格局基本保持了明清时期的原貌，每一条胡同都有着自己独特的历史故事。
+                    </p>
+                    <p class="text-hutong-gray leading-relaxed">
+                        胡同不仅是交通通道，更是北京人生活的舞台。邻里之间的问候、孩童的嬉戏、老人的闲谈，构成了一幅生动的市井画卷。
+                    </p>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute -top-4 -right-4 w-full h-full border-2 border-hutong-red rounded-lg"></div>
+                    <img src="素材/胡同文化-起源图.jpg" alt="胡同风貌" class="relative rounded-lg shadow-xl w-full h-80 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-hutong-light-gray ink-wash">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-hutong-red mb-4">胡同建筑特色</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer" onclick="window.open('https://www.beijing.gov.cn/renwen/jrbj/csjz/201908/t20190808_1874377.html', '_blank')">
+                    <div class="h-48 overflow-hidden">
+                        <img src="素材/胡同建筑特色-四合院.jpg" alt="四合院" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-3">四合院</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed">
+                            四合院是胡同的核心建筑，以正房、倒座房、东西厢房围绕中间庭院形成"口"字形布局。青砖灰瓦、雕梁画栋，体现了中国传统建筑的精髓。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer" onclick="window.open('hutong-doors-gallery.html', '_blank')">
+                    <div class="h-48 overflow-hidden">
+                        <img src="素材/胡同建筑特色-门楼.jpg" alt="门楼" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-3">门楼</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed">
+                            门楼是四合院的"脸面"，等级森严。广亮大门、金柱大门、蛮子门、如意门，不同的门楼形式代表着主人不同的身份地位。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 overflow-hidden">
+                        <a href="素材/胡同建筑特色-影壁1.png" target="_blank"><img src="素材/胡同建筑特色-影壁1.png" alt="影壁" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"></a>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-3">影壁</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed">
+                            影壁又称照壁，位于大门内或大门外，用于遮挡视线、保护隐私。影壁上的砖雕、石刻精美绝伦，是民间艺术的瑰宝。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 overflow-hidden">
+                        <a href="素材/胡同建筑特色-彩绘.jpg" target="_blank"><img src="素材/胡同建筑特色-彩绘.jpg" alt="彩绘" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"></a>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-3">彩绘</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed">
+                            四合院的梁枋上常绘有精美的彩画，以苏式彩画最为常见。图案多为山水、花鸟、人物故事，色彩鲜艳，寓意吉祥。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 overflow-hidden">
+                        <a href="素材/胡同建筑特色-砖雕.jpg" target="_blank"><img src="素材/胡同建筑特色-砖雕.jpg" alt="砖雕" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"></a>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-3">砖雕</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed">
+                            北京胡同的砖雕艺术独树一帜，门楼、影壁、屋脊上的砖雕图案精美，题材丰富，包括吉祥图案、历史故事、花鸟鱼虫等。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 overflow-hidden">
+                        <a href="素材/胡同建筑特色-门墩.jpg" target="_blank"><img src="素材/胡同建筑特色-门墩.jpg" alt="门墩" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"></a>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-hutong-red mb-3">门墩</h3>
+                        <p class="text-hutong-gray text-sm leading-relaxed">
+                            门墩是四合院大门两侧的石构件，既有稳固门框的实用功能，又有装饰作用。方形门墩代表书箱，圆形门墩代表战鼓。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-hutong-red mb-4">胡同生活习俗</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-hutong-light-gray rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-hutong-red mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-hutong-red text-white rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                        邻里关系
+                    </h3>
+                    <p class="text-hutong-gray leading-relaxed">
+                        胡同里的邻里关系亲密和谐，"远亲不如近邻"在这里得到了最好的诠释。街坊邻居互帮互助，一家有事，全院帮忙。夏日的傍晚，老人们坐在门口乘凉聊天，孩子们在胡同里嬉戏玩耍，构成了一幅温馨的市井图景。
+                    </p>
+                </div>
+                
+                <div class="bg-hutong-light-gray rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-hutong-red mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-hutong-red text-white rounded-full flex items-center justify-center mr-3 text-sm">2</span>
+                        四季习俗
+                    </h3>
+                    <p class="text-hutong-gray leading-relaxed">
+                        春节贴春联、放鞭炮，清明踏青扫墓，端午包粽子，中秋赏月吃月饼，重阳登高。胡同里的节日气氛浓郁，传统习俗代代相传。每个节日都有独特的庆祝方式，承载着深厚的文化内涵。
+                    </p>
+                </div>
+                
+                <div class="bg-hutong-light-gray rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-hutong-red mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-hutong-red text-white rounded-full flex items-center justify-center mr-3 text-sm">3</span>
+                        胡同叫卖
+                    </h3>
+                    <p class="text-hutong-gray leading-relaxed">
+                        "磨剪子嘞——戗菜刀——"、"冰糖葫芦——"、"豆汁儿——焦圈儿——"，这些悠扬的叫卖声曾是胡同里最动听的音符。小商贩们挑着担子、推着车，走街串巷，为居民生活带来便利。
+                    </p>
+                </div>
+                
+                <div class="bg-hutong-light-gray rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-hutong-red mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-hutong-red text-white rounded-full flex items-center justify-center mr-3 text-sm">4</span>
+                        院落文化
+                    </h3>
+                    <p class="text-hutong-gray leading-relaxed">
+                        四合院是胡同文化的核心载体。院中的老槐树、葡萄架，角落里的鱼缸、鸟笼，都是老北京人生活的缩影。夏天的院子里，一家人围坐纳凉，听老人讲述过去的故事，其乐融融。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-hutong-red text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-4">传承胡同文化</h2>
+            <p class="text-white/80 max-w-2xl mx-auto mb-8">
+                胡同是北京的根，是城市的记忆。让我们共同守护这份珍贵的文化遗产，让胡同文化代代相传。
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="immersive-tour.html" class="px-8 py-3 bg-white text-hutong-red rounded-full hover:bg-hutong-light-gray transition-colors font-semibold">
+                    沉浸式游览
+                </a>
+                <a href="community-stories.html" class="px-8 py-3 border-2 border-white text-white rounded-full hover:bg-white hover:text-hutong-red transition-colors font-semibold">
+                    社区故事
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-hutong-dark-red text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <span class="text-xl font-bold">西四北三条社区</span>
+                    </div>
+                    <p class="text-white/70 text-sm leading-relaxed">
+                        传承胡同文化，守护历史记忆，共建美好社区。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2 text-white/70 text-sm">
+                        <li><a href="index.html" class="hover:text-white transition-colors">社区介绍</a></li>
+                        <li><a href="hutong-culture.html" class="hover:text-white transition-colors">胡同文化</a></li>
+                        <li><a href="immersive-tour.html" class="hover:text-white transition-colors">沉浸式游览</a></li>
+                        <li><a href="community-stories.html" class="hover:text-white transition-colors">社区故事</a></li>
+                        <li><a href="interactive-games.html" class="hover:text-white transition-colors">互动游戏</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-2 text-white/70 text-sm">
+                        <li>地址：北京市西城区西四北三条</li>
+                        <li>邮编：100034</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/50 text-sm">
+                <p>&copy; 2026 西四北三条社区. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.card-hover, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

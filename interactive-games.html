@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互动游戏 - 西四北三条社区</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hutong-red': '#8B1A1A',
+                        'hutong-dark-red': '#5C1515',
+                        'hutong-gray': '#6B6B6B',
+                        'hutong-light-gray': '#E8E4E0',
+                        'hutong-brick': '#9C8B7A',
+                        'hutong-cream': '#F5F0E8'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30L30 0z' fill='none' stroke='%238B1A1A' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        @keyframes celebrate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8B1A1A;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .game-card {
+            transition: all 0.4s ease;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 26, 26, 0.2);
+        }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(5px);
+            background: rgba(139, 26, 26, 0.1);
+        }
+        
+        .quiz-option.correct {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: #22c55e;
+        }
+        
+        .quiz-option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            animation: shake 0.3s ease;
+        }
+        
+        .puzzle-piece {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .puzzle-piece:hover {
+            transform: scale(1.05);
+        }
+        
+        .puzzle-piece.selected {
+            box-shadow: 0 0 0 3px #8B1A1A;
+        }
+        
+        .memory-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .memory-card.flipped .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card-front,
+        .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 8px;
+        }
+        
+        .memory-card-back {
+            transform: rotateY(180deg);
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        
+        .score-popup {
+            animation: celebrate 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-hutong-cream text-hutong-gray">
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-hutong-red">西四北三条社区</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-hutong-gray hover:text-hutong-red">社区介绍</a>
+                    <a href="hutong-culture.html" class="nav-link text-hutong-gray hover:text-hutong-red">胡同文化</a>
+                    <a href="immersive-tour.html" class="nav-link text-hutong-gray hover:text-hutong-red">沉浸式游览</a>
+                    <a href="community-stories.html" class="nav-link text-hutong-gray hover:text-hutong-red">社区故事</a>
+                    <a href="interactive-games.html" class="nav-link text-hutong-red font-semibold">互动游戏</a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-hutong-light-gray">
+                    <svg class="w-6 h-6 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-3">
+                <a href="index.html" class="block text-hutong-gray hover:text-hutong-red py-2">社区介绍</a>
+                <a href="hutong-culture.html" class="block text-hutong-gray hover:text-hutong-red py-2">胡同文化</a>
+                <a href="immersive-tour.html" class="block text-hutong-gray hover:text-hutong-red py-2">沉浸式游览</a>
+                <a href="community-stories.html" class="block text-hutong-gray hover:text-hutong-red py-2">社区故事</a>
+                <a href="interactive-games.html" class="block text-hutong-red font-semibold py-2">互动游戏</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-24 pb-16 pattern-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center fade-in">
+                <h1 class="text-4xl sm:text-5xl font-bold text-hutong-red mb-4">互动游戏</h1>
+                <div class="w-24 h-1 bg-hutong-red mx-auto mb-6"></div>
+                <p class="text-lg text-hutong-gray max-w-2xl mx-auto">
+                    寓教于乐，在游戏中了解胡同文化
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-hutong-red mb-4">胡同知识问答</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto mb-4"></div>
+                <p class="text-hutong-gray">20道选择题，测试您对胡同文化的了解</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <div id="quizContainer" class="bg-hutong-light-gray rounded-xl p-6 sm:p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-hutong-red font-semibold">问题 <span id="currentQuestion">1</span>/20</span>
+                        <span class="text-hutong-gray">得分: <span id="score" class="text-hutong-red font-bold">0</span></span>
+                    </div>
+                    
+                    <div class="w-full bg-white rounded-full h-2 mb-6">
+                        <div id="progressBar" class="progress-bar bg-hutong-red h-2 rounded-full" style="width: 5%"></div>
+                    </div>
+                    
+                    <div id="questionArea">
+                        <h3 id="questionText" class="text-xl font-bold text-hutong-dark-red mb-6"></h3>
+                        <div id="optionsContainer" class="space-y-3"></div>
+                    </div>
+                    
+                    <div id="resultArea" class="hidden text-center py-8">
+                        <div class="w-24 h-24 mx-auto bg-hutong-red rounded-full flex items-center justify-center mb-4 score-popup">
+                            <span id="finalScore" class="text-3xl font-bold text-white"></span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-hutong-red mb-2">答题完成！</h3>
+                        <p id="resultMessage" class="text-hutong-gray mb-6"></p>
+                        <div id="wrongAnswersReview" class="hidden text-left mt-6 max-h-96 overflow-y-auto"></div>
+                        <button onclick="toggleWrongAnswers()" id="wrongAnswerBtn" class="mt-4 px-6 py-2 bg-hutong-red text-white rounded-full hover:bg-hutong-dark-red transition-colors">
+                            错题重温
+                        </button>
+                        <button onclick="restartQuiz()" class="mt-4 ml-4 px-6 py-2 bg-white text-hutong-red border-2 border-hutong-red rounded-full hover:bg-hutong-light-gray transition-colors">
+                            再来一次
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-hutong-light-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-hutong-red mb-4">记忆翻牌</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto mb-4"></div>
+                <p class="text-hutong-gray">翻开卡片，找出相同的胡同元素配对</p>
+            </div>
+            
+            <div class="max-w-lg mx-auto">
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-hutong-gray">步数: <span id="memoryMoves" class="text-hutong-red font-bold">0</span></span>
+                        <span class="text-hutong-gray">配对: <span id="memoryPairs" class="text-hutong-red font-bold">0</span>/6</span>
+                    </div>
+                    
+                    <div id="memoryGame" class="grid grid-cols-4 gap-3">
+                    </div>
+                    
+                    <div id="memoryResult" class="hidden text-center mt-6 p-4 bg-hutong-red/10 rounded-lg">
+                        <p class="text-hutong-red font-bold">恭喜完成！共用 <span id="finalMoves"></span> 步</p>
+                        <button onclick="restartMemory()" class="mt-3 px-6 py-2 bg-hutong-red text-white rounded-full hover:bg-hutong-dark-red transition-colors text-sm">
+                            再玩一次
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-hutong-red mb-4">更多游戏</h2>
+                <div class="w-24 h-1 bg-hutong-red mx-auto mb-4"></div>
+                <p class="text-hutong-gray">探索更多有趣的胡同主题游戏</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="game-card bg-hutong-light-gray rounded-xl p-6 text-center">
+                    <div class="w-20 h-20 mx-auto bg-hutong-red/10 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-10 h-10 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-hutong-red mb-2">胡同寻宝</h3>
+                    <p class="text-hutong-gray text-sm mb-4">在虚拟胡同中寻找隐藏的文化宝藏</p>
+                    <span class="inline-block px-4 py-1 bg-hutong-red/10 text-hutong-red rounded-full text-sm">即将推出</span>
+                </div>
+                
+                <div class="game-card bg-hutong-light-gray rounded-xl p-6 text-center">
+                    <div class="w-20 h-20 mx-auto bg-hutong-red/10 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-10 h-10 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-hutong-red mb-2">故事接龙</h3>
+                    <p class="text-hutong-gray text-sm mb-4">与社区居民一起创作胡同故事</p>
+                    <span class="inline-block px-4 py-1 bg-hutong-red/10 text-hutong-red rounded-full text-sm">即将推出</span>
+                </div>
+                
+                <div class="game-card bg-hutong-light-gray rounded-xl p-6 text-center">
+                    <div class="w-20 h-20 mx-auto bg-hutong-red/10 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-10 h-10 text-hutong-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-hutong-red mb-2">拼图挑战</h3>
+                    <p class="text-hutong-gray text-sm mb-4">拼出美丽的胡同风景图片</p>
+                    <span class="inline-block px-4 py-1 bg-hutong-red/10 text-hutong-red rounded-full text-sm">即将推出</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-hutong-red text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-4">学习更多胡同知识</h2>
+            <p class="text-white/80 max-w-2xl mx-auto mb-8">
+                通过游戏了解胡同文化后，欢迎深入探索更多内容
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="hutong-culture.html" class="px-8 py-3 bg-white text-hutong-red rounded-full hover:bg-hutong-light-gray transition-colors font-semibold">
+                    胡同文化
+                </a>
+                <a href="community-stories.html" class="px-8 py-3 border-2 border-white text-white rounded-full hover:bg-white hover:text-hutong-red transition-colors font-semibold">
+                    社区故事
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-hutong-dark-red text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <span class="text-xl font-bold">西四北三条社区</span>
+                    </div>
+                    <p class="text-white/70 text-sm leading-relaxed">
+                        传承胡同文化，守护历史记忆，共建美好社区。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2 text-white/70 text-sm">
+                        <li><a href="index.html" class="hover:text-white transition-colors">社区介绍</a></li>
+                        <li><a href="hutong-culture.html" class="hover:text-white transition-colors">胡同文化</a></li>
+                        <li><a href="immersive-tour.html" class="hover:text-white transition-colors">沉浸式游览</a></li>
+                        <li><a href="community-stories.html" class="hover:text-white transition-colors">社区故事</a></li>
+                        <li><a href="interactive-games.html" class="hover:text-white transition-colors">互动游戏</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-2 text-white/70 text-sm">
+                        <li>地址：北京市西城区西四北三条</li>
+                        <li>邮编：100034</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/50 text-sm">
+                <p>&copy; 2026 西四北三条社区. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        const quizQuestions = [
+            {
+                question: "西四北三条在元代时叫什么名字？",
+                options: ["西四北三条", "大市街三条胡同", "阜成门内三条胡同", "城隍庙三条胡同"],
+                correct: 1
+            },
+            {
+                question: "隆长寺建于哪个朝代？",
+                options: ["唐代", "宋代", "明代", "清代"],
+                correct: 2
+            },
+            {
+                question: "京剧大师程砚秋先生的故居位于西四北三条的哪个位置？",
+                options: ["西四北三条1号", "西四北三条3号", "西四北三条39号", "西四北三条25号"],
+                correct: 2
+            },
+            {
+                question: "西四北三条、四条、五条所在的区域何时被正式列为历史文化保护区？",
+                options: ["1980年", "1990年", "2000年", "2010年"],
+                correct: 1
+            },
+            {
+                question: "西四北三条、四条、五条三条胡同在历史上合称为？",
+                options: ["三圣胡同", "三塔胡同", "三庙胡同", "三官胡同"],
+                correct: 2
+            },
+            {
+                question: "元代时，现在的西四地区被称为？",
+                options: ["西市", "东市", "大市街", "羊角市"],
+                correct: 3
+            },
+            {
+                question: "傅增湘先生的故居位于西四北五条的哪个院落？",
+                options: ["西四北五条7号", "西四北五条12号", "西四北五条15号", "西四北五条20号"],
+                correct: 0
+            },
+            {
+                question: "隆长寺原供奉的五方佛现在保存在哪里？",
+                options: ["隆长寺内", "西四北三条居委会", "法源寺", "故宫博物院"],
+                correct: 2
+            },
+            {
+                question: "元大都时，胡同命名的主要依据是？",
+                options: ["历史人物", "水井位置", "寺庙建筑", "商业中心"],
+                correct: 1
+            },
+            {
+                question: "明清时期，西四地区是北京城中重要的？",
+                options: ["皇家园林区", "商业中心区", "官员居住区", "军事要塞区"],
+                correct: 2
+            },
+            {
+                question: "「胡同」一词最早源于哪种语言？",
+                options: ["汉语", "满语", "蒙古语", "藏语"],
+                correct: 2
+            },
+            {
+                question: "四合院中，正房通常朝向哪个方向？",
+                options: ["东方", "南方", "西方", "北方"],
+                correct: 1
+            },
+            {
+                question: "北京胡同的数量在清代达到多少条？",
+                options: ["800多条", "1300多条", "2000多条", "3000多条"],
+                correct: 2
+            },
+            {
+                question: "门墩的主要功能是什么？",
+                options: ["装饰", "承托门轴", "防盗", "排水"],
+                correct: 1
+            },
+            {
+                question: "影壁出现在四合院的哪个位置？",
+                options: ["正房前", "院门内", "东西厢房前", "后院"],
+                correct: 1
+            },
+            {
+                question: "「四合院」中的「四合」指哪四方围合？",
+                options: ["东南西北", "前后左右", "上下高低", "天地人神"],
+                correct: 0
+            },
+            {
+                question: "砖雕常见于四合院的哪些部位？",
+                options: ["屋顶", "地面", "门楼、影壁、屋脊", "窗户"],
+                correct: 2
+            },
+            {
+                question: "程砚秋先生创立的是哪个京剧流派？",
+                options: ["梅派", "程派", "荀派", "尚派"],
+                correct: 1
+            },
+            {
+                question: "元大都始建于哪一年？",
+                options: ["1260年", "1267年", "1271年", "1279年"],
+                correct: 1
+            },
+            {
+                question: "北京第一条胡同出现在哪个区域？",
+                options: ["东四", "西四", "南锣鼓巷", "什刹海"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let wrongAnswers = [];
+        let shuffledQuestions = [];
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function initShuffledQuestions() {
+            shuffledQuestions = quizQuestions.map(q => {
+                const shuffledOptions = shuffleArray(q.options);
+                const correctIndex = shuffledOptions.indexOf(q.options[q.correct]);
+                return {
+                    question: q.question,
+                    options: shuffledOptions,
+                    correct: correctIndex
+                };
+            });
+        }
+
+        function loadQuestion() {
+            const question = shuffledQuestions[currentQuestionIndex];
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('progressBar').style.width = ((currentQuestionIndex + 1) / quizQuestions.length * 100) + '%';
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'quiz-option w-full text-left p-4 bg-white rounded-lg border-2 border-transparent hover:border-hutong-red transition-all';
+                button.textContent = option;
+                button.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(index) {
+            const question = shuffledQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach((option, i) => {
+                option.onclick = null;
+                if (i === question.correct) {
+                    option.classList.add('correct');
+                } else if (i === index && i !== question.correct) {
+                    option.classList.add('wrong');
+                }
+            });
+            
+            if (index === question.correct) {
+                score += 5;
+                document.getElementById('score').textContent = score;
+            } else {
+                wrongAnswers.push({
+                    question: question.question,
+                    options: shuffledQuestions[currentQuestionIndex].options,
+                    correct: question.correct,
+                    userAnswer: index
+                });
+            }
+            
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizQuestions.length) {
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            }, 300);
+        }
+
+        function showResult() {
+            document.getElementById('questionArea').classList.add('hidden');
+            document.getElementById('resultArea').classList.remove('hidden');
+            document.getElementById('finalScore').textContent = score;
+            
+            let message = '';
+            if (score === 100) {
+                message = '太棒了！您是胡同文化专家！';
+            } else if (score >= 70) {
+                message = '不错！您对胡同文化很了解！';
+            } else if (score >= 40) {
+                message = '加油！再深入了解一下吧！';
+            } else {
+                message = '继续努力！多了解胡同文化吧！';
+            }
+            document.getElementById('resultMessage').textContent = message;
+            
+            const wrongAnswersReview = document.getElementById('wrongAnswersReview');
+            const wrongAnswerBtn = document.getElementById('wrongAnswerBtn');
+            if (wrongAnswers.length > 0) {
+                wrongAnswerBtn.classList.remove('hidden');
+                let reviewHTML = '<h4 class="text-lg font-bold text-hutong-red mb-4">错题回顾：</h4>';
+                wrongAnswers.forEach((item, index) => {
+                    reviewHTML += `
+                        <div class="bg-white rounded-lg p-4 mb-4 border-l-4 border-red-500">
+                            <p class="font-semibold text-hutong-dark-red mb-2">${index + 1}. ${item.question}</p>
+                            <div class="space-y-2 text-sm">
+                                ${item.options.map((opt, i) => {
+                                    let classes = 'p-2 rounded ';
+                                    if (i === item.correct) {
+                                        classes += 'bg-green-100 text-green-700 border border-green-500';
+                                    } else if (i === item.userAnswer) {
+                                        classes += 'bg-red-100 text-red-700 border border-red-500';
+                                    } else {
+                                        classes += 'text-hutong-gray';
+                                    }
+                                    return `<div class="${classes}">${String.fromCharCode(65 + i)}. ${opt}</div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+                wrongAnswersReview.innerHTML = reviewHTML;
+            } else {
+                wrongAnswersReview.innerHTML = '<p class="text-green-600 font-semibold">恭喜！全部答对！</p>';
+                wrongAnswerBtn.classList.add('hidden');
+            }
+        }
+
+        function toggleWrongAnswers() {
+            const review = document.getElementById('wrongAnswersReview');
+            const btn = document.getElementById('wrongAnswerBtn');
+            if (review.classList.contains('hidden')) {
+                review.classList.remove('hidden');
+                btn.textContent = '收起错题';
+            } else {
+                review.classList.add('hidden');
+                btn.textContent = '错题重温';
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            wrongAnswers = [];
+            initShuffledQuestions();
+            document.getElementById('score').textContent = 0;
+            document.getElementById('questionArea').classList.remove('hidden');
+            document.getElementById('resultArea').classList.add('hidden');
+            document.getElementById('wrongAnswersReview').innerHTML = '';
+            document.getElementById('wrongAnswersReview').classList.add('hidden');
+            document.getElementById('wrongAnswerBtn').textContent = '错题重温';
+            document.getElementById('wrongAnswerBtn').classList.add('hidden');
+            loadQuestion();
+        }
+
+        initShuffledQuestions();
+        loadQuestion();
+
+        const memoryItems = [
+            { id: 1, name: '四合院', icon: '🏠' },
+            { id: 2, name: '门楼', icon: '🚪' },
+            { id: 3, name: '胡同', icon: '🛤️' },
+            { id: 4, name: '砖雕', icon: '🎨' },
+            { id: 5, name: '门墩', icon: '🪨' },
+            { id: 6, name: '老槐树', icon: '🌳' }
+        ];
+
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let canFlip = true;
+
+        function initMemoryGame() {
+            const gameContainer = document.getElementById('memoryGame');
+            gameContainer.innerHTML = '';
+            
+            memoryCards = [...memoryItems, ...memoryItems]
+                .sort(() => Math.random() - 0.5)
+                .map((item, index) => ({ ...item, index }));
+            
+            memoryCards.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card aspect-square';
+                cardElement.dataset.index = card.index;
+                cardElement.innerHTML = `
+                    <div class="memory-card-inner">
+                        <div class="memory-card-front bg-hutong-red flex items-center justify-center">
+                            <span class="text-white text-2xl">?</span>
+                        </div>
+                        <div class="memory-card-back bg-white border-2 border-hutong-red flex flex-col items-center justify-center p-2">
+                            <span class="text-2xl mb-1">${card.icon}</span>
+                            <span class="text-xs text-hutong-gray text-center">${card.name}</span>
+                        </div>
+                    </div>
+                `;
+                cardElement.onclick = () => flipCard(cardElement, card);
+                gameContainer.appendChild(cardElement);
+            });
+            
+            matchedPairs = 0;
+            moves = 0;
+            flippedCards = [];
+            canFlip = true;
+            document.getElementById('memoryMoves').textContent = 0;
+            document.getElementById('memoryPairs').textContent = 0;
+            document.getElementById('memoryResult').classList.add('hidden');
+        }
+
+        function flipCard(element, card) {
+            if (!canFlip || element.classList.contains('flipped') || flippedCards.length >= 2) return;
+            
+            element.classList.add('flipped');
+            flippedCards.push({ element, card });
+            
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('memoryMoves').textContent = moves;
+                canFlip = false;
+                
+                const [first, second] = flippedCards;
+                
+                if (first.card.id === second.card.id) {
+                    matchedPairs++;
+                    document.getElementById('memoryPairs').textContent = matchedPairs;
+                    flippedCards = [];
+                    canFlip = true;
+                    
+                    if (matchedPairs === 6) {
+                        setTimeout(() => {
+                            document.getElementById('finalMoves').textContent = moves;
+                            document.getElementById('memoryResult').classList.remove('hidden');
+                        }, 500);
+                    }
+                } else {
+                    setTimeout(() => {
+                        first.element.classList.remove('flipped');
+                        second.element.classList.remove('flipped');
+                        flippedCards = [];
+                        canFlip = true;
+                    }, 1000);
+                }
+            }
+        }
+
+        function restartMemory() {
+            initMemoryGame();
+        }
+
+        initMemoryGame();
+    </script>
+</body>
+</html>
